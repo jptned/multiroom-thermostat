@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How the base thermostat's setpoint is calculated</title>
+  <desc>Each room's gap between setpoint and current temperature is measured. The largest gap (bedroom, +3.0) is added to the base thermostat's own temperature (19.0), giving a base setpoint of 22.0, which stays below the cap of 24.</desc>
+  <style>
+    .text  { fill: #1f2328; }
+    .muted { fill: #656d76; }
+    .track { stroke: #d0d7de; }
+    .grid  { stroke: #eaeef2; }
+    .cur   { fill: #1f2328; }
+    .tgt   { stroke: #1f2328; }
+    .gap   { stroke: #d1661f; }
+    .gapt  { fill: #d1661f; }
+    .cap   { stroke: #8250df; }
+    .capt  { fill: #8250df; }
+    .panel { fill: #f6f8fa; }
+    @media (prefers-color-scheme: dark) {
+      .text  { fill: #e6edf3; }
+      .muted { fill: #8b949e; }
+      .track { stroke: #30363d; }
+      .grid  { stroke: #21262d; }
+      .cur   { fill: #e6edf3; }
+      .tgt   { stroke: #e6edf3; }
+      .gap   { stroke: #f0883e; }
+      .gapt  { fill: #f0883e; }
+      .cap   { stroke: #a371f7; }
+      .capt  { fill: #a371f7; }
+      .panel { fill: #161b22; }
+    }
+    text { font-size: 14px; }
+    .h { font-size: 17px; font-weight: 600; }
+    .s { font-size: 12px; }
+    .b { font-weight: 600; }
+  </style>
+
+  <!-- x(t) = 200 + (t - 16) * 50 -->
+
+  <text class="text h" x="20" y="30">How the base thermostat's setpoint is calculated</text>
+
+  <!-- legend -->
+  <circle class="cur" cx="26" cy="56" r="6"/>
+  <text class="muted s" x="38" y="60">current temperature</text>
+  <line class="tgt" x1="170" y1="47" x2="170" y2="65" stroke-width="3"/>
+  <text class="muted s" x="180" y="60">setpoint</text>
+  <line class="gap" x1="250" y1="56" x2="278" y2="56" stroke-width="6" stroke-linecap="round"/>
+  <text class="muted s" x="288" y="60">still needs heat</text>
+  <line class="cap" x1="400" y1="47" x2="400" y2="65" stroke-width="2" stroke-dasharray="4 3"/>
+  <text class="muted s" x="410" y="60">cap = main thermostat's high (cool) setpoint</text>
+
+  <!-- vertical grid -->
+  <g class="grid" stroke-width="1">
+    <line x1="250" y1="85" x2="250" y2="320"/>
+    <line x1="300" y1="85" x2="300" y2="320"/>
+    <line x1="350" y1="85" x2="350" y2="320"/>
+    <line x1="400" y1="85" x2="400" y2="320"/>
+    <line x1="450" y1="85" x2="450" y2="320"/>
+    <line x1="500" y1="85" x2="500" y2="320"/>
+    <line x1="550" y1="85" x2="550" y2="320"/>
+    <line x1="650" y1="85" x2="650" y2="320"/>
+  </g>
+
+  <!-- Living room (main): 19.0 -> 19 -->
+  <text class="text b" x="20" y="110">Living room</text>
+  <text class="muted s" x="20" y="126">main · 19.0° → wants 19</text>
+  <line class="track" x1="200" y1="112" x2="700" y2="112" stroke-width="2"/>
+  <line class="tgt" x1="350" y1="101" x2="350" y2="123" stroke-width="3"/>
+  <circle class="cur" cx="350" cy="112" r="7"/>
+  <text class="muted" x="364" y="117">±0</text>
+
+  <!-- Bedroom: 17.0 -> 20 -->
+  <text class="text b" x="20" y="165">Bedroom</text>
+  <text class="muted s" x="20" y="181">17.0° → wants 20</text>
+  <line class="track" x1="200" y1="167" x2="700" y2="167" stroke-width="2"/>
+  <line class="gap" x1="250" y1="167" x2="400" y2="167" stroke-width="6" stroke-linecap="round"/>
+  <line class="tgt" x1="400" y1="156" x2="400" y2="178" stroke-width="3"/>
+  <circle class="cur" cx="250" cy="167" r="7"/>
+  <text class="gapt b" x="412" y="172">+3.0  ← largest gap</text>
+
+  <!-- Office: 18.0 -> 18 -->
+  <text class="text b" x="20" y="220">Office</text>
+  <text class="muted s" x="20" y="236">18.0° → wants 18</text>
+  <line class="track" x1="200" y1="222" x2="700" y2="222" stroke-width="2"/>
+  <line class="tgt" x1="300" y1="211" x2="300" y2="233" stroke-width="3"/>
+  <circle class="cur" cx="300" cy="222" r="7"/>
+  <text class="muted" x="314" y="227">±0</text>
+
+  <!-- divider -->
+  <line class="track" x1="20" y1="256" x2="740" y2="256" stroke-width="1"/>
+
+  <!-- Base thermostat: 19.0 + 3.0 = 22.0 -->
+  <rect class="panel" x="14" y="264" width="732" height="52" rx="8"/>
+  <text class="text b" x="20" y="286">Base thermostat</text>
+  <text class="muted s" x="20" y="302">drives the heating</text>
+  <line class="track" x1="200" y1="290" x2="700" y2="290" stroke-width="2"/>
+  <line class="gap" x1="350" y1="290" x2="500" y2="290" stroke-width="6" stroke-linecap="round"/>
+  <line class="tgt" x1="500" y1="277" x2="500" y2="303" stroke-width="3"/>
+  <circle class="cur" cx="350" cy="290" r="7"/>
+  <text class="gapt b" x="418" y="282" text-anchor="middle">+3.0</text>
+  <text class="text b" x="512" y="295">22.0</text>
+
+  <!-- cap at 24 -->
+  <line class="cap" x1="600" y1="85" x2="600" y2="320" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="capt s b" x="606" y="98">cap 24</text>
+
+  <!-- axis -->
+  <g class="muted s" text-anchor="middle">
+    <text x="200" y="338">16°</text>
+    <text x="250" y="338">17°</text>
+    <text x="300" y="338">18°</text>
+    <text x="350" y="338">19°</text>
+    <text x="400" y="338">20°</text>
+    <text x="450" y="338">21°</text>
+    <text x="500" y="338">22°</text>
+    <text x="550" y="338">23°</text>
+    <text x="600" y="338">24°</text>
+    <text x="650" y="338">25°</text>
+    <text x="700" y="338">26°</text>
+  </g>
+
+  <!-- formula -->
+  <text class="text" x="20" y="374">Base setpoint = base temperature <tspan class="b">19.0</tspan> + largest gap <tspan class="gapt b">+3.0</tspan> = <tspan class="b">22.0</tspan>  (never above the <tspan class="capt b">cap</tspan>)</text>
+  <text class="muted s" x="20" y="398">As the bedroom warms up its gap shrinks and the base setpoint follows, until every room is at its setpoint and the heating stops.</text>
+</svg>

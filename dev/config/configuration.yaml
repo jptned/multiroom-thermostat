@@ -1,0 +1,71 @@
+# Dev/test configuration for the Multiroom Thermostat integration.
+# Simulates a base thermostat with a generic_thermostat whose
+# temperature comes from an input_number, plus two room sensors.
+
+default_config:
+
+logger:
+  default: warning
+  logs:
+    custom_components.multiroom_thermostat: debug
+
+input_number:
+  sim_living_temp:
+    name: Sim living room temperature
+    min: 5
+    max: 35
+    step: 0.1
+    initial: 19.0
+    mode: box
+  sim_bedroom_temp:
+    name: Sim bedroom temperature
+    min: 5
+    max: 35
+    step: 0.1
+    initial: 17.0
+    mode: box
+  sim_office_temp:
+    name: Sim office temperature
+    min: 5
+    max: 35
+    step: 0.1
+    initial: 18.0
+    mode: box
+
+input_boolean:
+  sim_boiler:
+    name: Sim boiler
+
+template:
+  - sensor:
+      - name: Living temperature
+        unique_id: sim_living_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: "{{ states('input_number.sim_living_temp') }}"
+      - name: Bedroom temperature
+        unique_id: sim_bedroom_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: "{{ states('input_number.sim_bedroom_temp') }}"
+      - name: Office temperature
+        unique_id: sim_office_temperature
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        state: "{{ states('input_number.sim_office_temp') }}"
+
+climate:
+  - platform: generic_thermostat
+    name: Fake thermostat
+    unique_id: fake_thermostat
+    heater: input_boolean.sim_boiler
+    target_sensor: sensor.living_temperature
+    min_temp: 9
+    max_temp: 32
+    target_temp: 19
+    target_temp_step: 0.5
+    precision: 0.1
+    initial_hvac_mode: heat

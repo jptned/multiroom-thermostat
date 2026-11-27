@@ -1,0 +1,3 @@
+.refresh_token
+config/*
+!config/configuration.yaml

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Multiroom Thermostat</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d3e55"/>
+      <stop offset="1" stop-color="#172231"/>
+    </linearGradient>
+    <linearGradient id="heat" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7b24a"/>
+      <stop offset="1" stop-color="#ef5b2b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- dial body -->
+  <circle cx="256" cy="256" r="244" fill="url(#bg)"/>
+
+  <!-- gauge: 270° track, warm arc up to the setpoint -->
+  <path d="M117.4 394.6 A196 196 0 1 1 394.6 394.6" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="30" stroke-linecap="round"/>
+  <path d="M117.4 394.6 A196 196 0 0 1 382.0 105.9" fill="none" stroke="url(#heat)" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="382.0" cy="105.9" r="21" fill="#ffffff"/>
+
+  <!-- house with three rooms; the warm one is driving the heat -->
+  <path d="M256 146 L362 240 H150 Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="166" y="254" width="82" height="112" rx="10" fill="#ffffff"/>
+  <rect x="262" y="254" width="84" height="49" rx="10" fill="url(#heat)"/>
+  <rect x="262" y="317" width="84" height="49" rx="10" fill="#ffffff"/>
+</svg>

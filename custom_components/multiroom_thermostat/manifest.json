@@ -1,0 +1,18 @@
+{
+  "domain": "multiroom_thermostat",
+  "name": "Multiroom Thermostat",
+  "categories": [
+    "climate.thermostats_heating"
+  ],
+  "codeowners": [
+    "@jptned"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/jptned/multiroom-thermostat",
+  "integration_type": "hub",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/jptned/multiroom-thermostat/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,77 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Multiroom Thermostat",
+        "description": "Kies de echte thermostaat die het huis verwarmt. Voeg daarna kamers toe met de knop \"Kamer toevoegen\". Op de thermostaat van de hoofdkamer is het lage instelpunt (verwarmen) de doeltemperatuur van de hoofdkamer, en is het hoge instelpunt (koelen) het maximum waarop de basisthermostaat ooit wordt ingesteld.",
+        "data": {
+          "name": "Naam van de hoofdkamer",
+          "base_entity": "Basisthermostaat"
+        }
+      },
+      "reconfigure": {
+        "title": "Basisthermostaat wijzigen",
+        "data": {
+          "base_entity": "Basisthermostaat"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Deze thermostaat wordt al gebruikt door een Multiroom Thermostat.",
+      "reconfigure_successful": "Basisthermostaat bijgewerkt."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Kamer",
+      "initiate_flow": {
+        "user": "Kamer toevoegen"
+      },
+      "step": {
+        "user": {
+          "title": "Kamer toevoegen",
+          "data": {
+            "name": "Kamernaam",
+            "sensor": "Temperatuursensor"
+          }
+        },
+        "reconfigure": {
+          "title": "Kamer bewerken",
+          "data": {
+            "name": "Kamernaam",
+            "sensor": "Temperatuursensor"
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Kamer bijgewerkt."
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "main": {
+        "state_attributes": {
+          "temperature_difference": { "name": "Temperatuurverschil" },
+          "base_entity": { "name": "Basisthermostaat" },
+          "control_status": { "name": "Regelstatus" },
+          "computed_base_setpoint": { "name": "Berekend instelpunt basisthermostaat" },
+          "max_temperature_difference": { "name": "Grootste temperatuurverschil" },
+          "leading_room": { "name": "Leidende kamer" },
+          "capped": { "name": "Begrensd door hoog instelpunt" }
+        }
+      },
+      "room": {
+        "state_attributes": {
+          "temperature_difference": { "name": "Temperatuurverschil" },
+          "sensor_entity": { "name": "Temperatuursensor" }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "low_above_high": {
+      "message": "Het verwarmingsinstelpunt ({low}) moet lager zijn dan het koelinstelpunt ({high})."
+    }
+  }
+}

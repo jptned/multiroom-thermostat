@@ -1,0 +1,77 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Multiroom Thermostat",
+        "description": "Pick the real thermostat that heats the house. Add rooms afterwards with the \"Add room\" button. On the main room's thermostat, the low (heat) setpoint is the main room's target and the high (cool) setpoint is the most the base thermostat will ever be set to.",
+        "data": {
+          "name": "Name of the main room",
+          "base_entity": "Base thermostat"
+        }
+      },
+      "reconfigure": {
+        "title": "Change base thermostat",
+        "data": {
+          "base_entity": "Base thermostat"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This thermostat is already used by a Multiroom Thermostat.",
+      "reconfigure_successful": "Base thermostat updated."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Room",
+      "initiate_flow": {
+        "user": "Add room"
+      },
+      "step": {
+        "user": {
+          "title": "Add room",
+          "data": {
+            "name": "Room name",
+            "sensor": "Temperature sensor"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit room",
+          "data": {
+            "name": "Room name",
+            "sensor": "Temperature sensor"
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Room updated."
+      }
+    }
+  },
+  "entity": {
+    "climate": {
+      "main": {
+        "state_attributes": {
+          "temperature_difference": { "name": "Temperature difference" },
+          "base_entity": { "name": "Base thermostat" },
+          "control_status": { "name": "Control status" },
+          "computed_base_setpoint": { "name": "Computed base setpoint" },
+          "max_temperature_difference": { "name": "Largest temperature difference" },
+          "leading_room": { "name": "Leading room" },
+          "capped": { "name": "Capped by high setpoint" }
+        }
+      },
+      "room": {
+        "state_attributes": {
+          "temperature_difference": { "name": "Temperature difference" },
+          "sensor_entity": { "name": "Temperature sensor" }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "low_above_high": {
+      "message": "The heat setpoint ({low}) must be lower than the cool setpoint ({high})."
+    }
+  }
+}
